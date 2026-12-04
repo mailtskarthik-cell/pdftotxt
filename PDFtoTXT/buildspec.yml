@@ -6,7 +6,7 @@ phases:
       python: 3.10
   build:
     commands:
-      - aws cloudformation package --template-file PDFtoTXT/pdftotxt.yaml --s3-bucket artifacts-bucket-gl --output-template-file lambdaoutput.yaml --region us-east-2
+      - aws cloudformation package --template-file PDFtoTXT/pdftotxt.yaml --s3-bucket artifacts-bucket-gl-tsk --output-template-file lambdaoutput.yaml --region us-east-2
 
 artifacts:
   type: zip
