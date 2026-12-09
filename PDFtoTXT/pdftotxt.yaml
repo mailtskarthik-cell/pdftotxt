@@ -14,4 +14,17 @@ Resources:
       Role: 'arn:aws:iam::038884639929:role/pdftotxt-lambda-role'
       Environment:
         Variables:
-          TARGET_BUCKET: gl-inter-store
+          TARGET_BUCKET: tsk-intermediate-storage-038884639929-us-east-2-an
+
+  S3InvokePermission:
+    Type: 'AWS::Lambda::Permission'
+    Properties:
+      Action: 'lambda:InvokeFunction'
+      FunctionName: !Ref pdftotxt
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref 'AWS::AccountId'
+      SourceArn: 'arn:aws:s3:::tsk-document-store-038884639929-us-east-2-an'
+
+Outputs:
+  PdfToTxtArn:
+    Value: !GetAtt pdftotxt.Arn

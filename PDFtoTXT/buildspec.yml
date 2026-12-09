@@ -6,11 +6,11 @@ phases:
       python: 3.10
   build:
     commands:
+      - pip install -r PDFtoTXT/requirements.txt -t PDFtoTXT/
       - aws cloudformation package --template-file PDFtoTXT/pdftotxt.yaml --s3-bucket artifacts-bucket-gl-tsk --output-template-file lambdaoutput.yaml --region us-east-2
       - aws s3 cp lambdaoutput.yaml s3://artifacts-bucket-gl-tsk/lambdaoutput.yaml --region us-east-2
 
 artifacts:
-  type: zip
   files:
     - PDFtoTXT/pdftotxt.yaml
     - lambdaoutput.yaml

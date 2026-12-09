@@ -2,8 +2,7 @@ import boto3
 import json
 import os
 import logging
-import pkg_resources
-import pypdf
+import urllib.parse
 from pypdf import PdfReader
 from io import BytesIO
 from io import StringIO
@@ -35,7 +34,7 @@ def extract_content(event):
     print('Target bucket is', targetBucket)
 
     bucket = event['Records'][0]['s3']['bucket']['name']
-    key = event['Records'][0]['s3']['object']['key']
+    key = urllib.parse.unquote_plus(event['Records'][0]['s3']['object']['key'])
     print('The s3 bucket is', bucket, 'and the file name is', key)
     s3client = boto3.client('s3')
     #csv_buffer = StringIO()
