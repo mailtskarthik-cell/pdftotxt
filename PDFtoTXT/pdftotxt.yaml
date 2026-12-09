@@ -11,7 +11,7 @@ Resources:
       Description: ''
       MemorySize: 512
       Timeout: 900
-      Role: 'arn:aws:iam::038884639929:role/YOUR_ACCOUNT_038884639929_LAMBDA_ROLE'
+      Role: 'arn:aws:iam::038884639929:role/pdftotxt-lambda-role'
       Environment:
         Variables:
           TARGET_BUCKET: gl-inter-store
